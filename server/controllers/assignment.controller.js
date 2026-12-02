@@ -132,6 +132,8 @@ export const getCourseAssignments = async (req, res) => {
 
     return res.status(200).json({
       success: true,
+      courseSlug: course.slug,
+      courseTitle: course.title,
       assignments: assignmentsWithSub
     });
   } catch (error) {

@@ -48,6 +48,7 @@ import healthRouter from "./routes/health.route.js";
 import couponRouter from "./routes/coupon.route.js";
 import exploreSectionRouter from "./routes/exploreSection.route.js";
 import noteRouter from "./routes/note.route.js";
+import { tenantMiddleware } from "./middlewares/tenant.middleware.js";
 import path from 'path';
 import { fileURLToPath } from 'url';
 dotenv.config({});
@@ -104,6 +105,7 @@ app.use(cookieParser());
 app.use(passport.initialize());
 app.use(passport.session());
 app.use(morgan("dev"));
+app.use(tenantMiddleware.resolveTenant);
 
 // --- Root & Health routes ---
 app.use("/health", healthRouter);

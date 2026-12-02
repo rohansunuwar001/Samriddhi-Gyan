@@ -22,6 +22,11 @@ const userSchema = new mongoose.Schema({
         enum: ["instructor", "student","admin"],
         default: 'student'
     },
+    tenantId: {
+        type: String,
+        default: null,
+        index: true,
+    },
     enrolledCourses: [
         {
             type: mongoose.Schema.Types.ObjectId,

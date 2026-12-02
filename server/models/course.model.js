@@ -41,6 +41,11 @@ const courseSchema = new mongoose.Schema(
       enum: ["Beginner", "Intermediate", "Advanced", "All Levels"],
       default: "All Levels",
     },
+    tenantId: {
+      type: String,
+      default: null,
+      index: true,
+    },
 
     // --- PRICING & METADATA ---
     price: {

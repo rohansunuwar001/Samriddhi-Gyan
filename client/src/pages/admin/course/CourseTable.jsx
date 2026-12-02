@@ -71,7 +71,7 @@ function CourseRow({ course, index, navigate, onDelete, isDeleting }) {
       style={{ backgroundColor: hovered ? "#f7f9fa" : "#fff" }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onClick={() => navigate(`${course._id}`)}
+      onClick={() => navigate(`${course.slug || course._id}`)}
     >
       {/* Thumbnail — bigger */}
       <div className="shrink-0">
@@ -102,7 +102,7 @@ function CourseRow({ course, index, navigate, onDelete, isDeleting }) {
           /* Hover state: show Edit / manage course text */
           <span
             className="text-2xl font-light text-[#5624d0] whitespace-nowrap"
-            onClick={(e) => { e.stopPropagation(); navigate(`${course._id}`); }}
+            onClick={(e) => { e.stopPropagation(); navigate(`${course.slug || course._id}`); }}
           >
             Edit / manage course
           </span>

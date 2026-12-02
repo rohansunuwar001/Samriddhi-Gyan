@@ -71,7 +71,7 @@ export const AssignmentNavHeader = ({
             >
               <option value="">-- Choose Course --</option>
               {courses.map((course) => (
-                <option key={course._id} value={course._id}>
+                <option key={course._id} value={course.slug || course._id}>
                   {course.title}
                 </option>
               ))}

@@ -865,7 +865,7 @@ const NearbyHub = () => {
                           </div>
 
                           <div className="flex gap-2 pt-2">
-                            <Link to={`/instructor-profile/${tutor._id}`}>
+                            <Link to={`/instructor/${(tutor.name || "instructor").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`}>
                               <Button variant="outline" size="sm" className="h-8">
                                 View Profile
                               </Button>

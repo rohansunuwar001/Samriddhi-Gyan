@@ -211,7 +211,7 @@ const CourseHeader = ({ course, purchasePanel }) => {
                                 Created by{' '}
                                 {course.creator?._id ? (
                                     <Link
-                                        to={`/${course.creator.role === 'admin' ? 'admin' : 'instructor'}/${(course.creator.name || "instructor").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}-${course.creator._id}`}
+                                        to={`/${course.creator.role === 'admin' ? 'admin' : 'instructor'}/${(course.creator.name || "instructor").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`}
                                         className="font-light text-[#c0c4fc] underline underline-offset-2 hover:text-[#d1d5fc]"
                                     >
                                         {creatorName}
