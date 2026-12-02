@@ -125,7 +125,7 @@ const Profile = () => {
 
   // Resolve slug from logged in user name
   const usernameSlug = loggedInUser?.name
-    ? `${loggedInUser.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}-${loggedInUser._id}`
+    ? loggedInUser.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")
     : "";
 
   // Auto redirect /profile to correct role-based URL

@@ -89,7 +89,7 @@ const MyLearningDropdown = ({ navigate }) => {
               return (
                 <li key={course._id || course.id || `my-course-${idx}`}>
                   <button
-                    onClick={() => navigate(`/course-progress/${course._id}`)}
+                    onClick={() => navigate(`/course/${course.slug || course._id}/content`)}
                     className="w-full flex items-start gap-3 px-4 py-3.5 hover:bg-gray-50 transition-colors text-left group"
                   >
                     {/* Thumbnail — large square tile matching Samriddhi Gyan style */}

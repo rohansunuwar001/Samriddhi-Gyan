@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useParams, Link, useSearchParams } from "react-router-dom";
+import { useParams, Link, useSearchParams, useNavigate, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useGetCourseDetailWithStatusQuery } from "@/features/api/purchaseApi";
 import MainContent from "./MainContent";
@@ -66,7 +66,19 @@ const CircularProgressTrophy = ({ percent }) => {
 
 const CourseProgress = () => {
   const { courseId } = useParams();
+  const navigate = useNavigate();
+  const location = useLocation();
   const { data: courseData, isLoading, error } = useGetCourseDetailWithStatusQuery(courseId);
+
+  // Clean URL sync: ensure address bar uses clean course slug instead of raw DB _id
+  useEffect(() => {
+    if (courseData?.course?.slug) {
+      const canonicalPath = `/course/${courseData.course.slug}/content`;
+      if (location.pathname !== canonicalPath) {
+        navigate(`${canonicalPath}${location.search}`, { replace: true });
+      }
+    }
+  }, [courseData?.course?.slug, location.pathname, location.search, navigate]);
 
   // Fetch progress
   const { data: progressData } = useGetCourseProgressQuery(courseId);

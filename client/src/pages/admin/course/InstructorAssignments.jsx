@@ -70,7 +70,7 @@ const InstructorAssignments = () => {
   // Auto-select first course if none selected
   useEffect(() => {
     if (!selectedCourseId && courses.length > 0) {
-      setSelectedCourseId(courses[0]._id);
+      setSelectedCourseId(courses[0].slug || courses[0]._id);
     }
   }, [courses, selectedCourseId]);
 

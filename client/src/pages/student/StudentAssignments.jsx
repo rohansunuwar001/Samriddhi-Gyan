@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
 import {
   FileText,
   Clock,
@@ -206,9 +206,20 @@ function DarkTerminal({ filename, content, loading, fileUrl, isEditable, onChang
 const StudentAssignments = () => {
   const { courseId } = useParams();
   const navigate     = useNavigate();
+  const location     = useLocation();
 
   const { data, isLoading, isError, error, refetch } = useGetCourseAssignmentsQuery(courseId);
   const [submitAssignment, { isLoading: isSubmitting }] = useSubmitAssignmentMutation();
+
+  // Sync URL to clean slug if current URL contains a course ID or differs from canonical course slug
+  useEffect(() => {
+    if (data?.courseSlug) {
+      const canonicalPath = `/course/${data.courseSlug}/assignments`;
+      if (location.pathname !== canonicalPath) {
+        navigate(canonicalPath, { replace: true });
+      }
+    }
+  }, [data?.courseSlug, location.pathname, navigate]);
 
   const [view, setView] = useState("list");
   const [selectedAssignment, setSelectedAssignment] = useState(null);
@@ -331,7 +342,7 @@ const StudentAssignments = () => {
   if (isError) return (
     <div className="max-w-2xl mx-auto px-5 py-10">
       <button
-        onClick={() => navigate(`/course/${courseId}/content`)}
+        onClick={() => navigate(`/course/${data?.courseSlug || courseId}/content`)}
         className="flex items-center gap-1.5 text-base font-normal text-slate-400 hover:text-violet-600 transition-colors mb-6"
       >
         <ChevronLeft className="h-4 w-4" />
@@ -358,7 +369,7 @@ const StudentAssignments = () => {
 
       {/* Back to course */}
       <button
-        onClick={() => navigate(`/course/${courseId}/content`)}
+        onClick={() => navigate(`/course/${data?.courseSlug || courseId}/content`)}
         className="flex items-center gap-1.5 text-base font-normal text-slate-400 hover:text-violet-600 transition-colors mb-6"
       >
         <ChevronLeft className="h-4 w-4" />

@@ -199,7 +199,7 @@ const CourseCard = ({ course, showRecommendationBadge }) => {
     return (
       <Card className="overflow-hidden rounded-xl border bg-white shadow-lg h-full flex flex-col transition-transform duration-300 hover:-translate-y-1.5">
         <Link
-          to={`/course-detail/${course._id}/content`}
+          to={`/course/${course.slug || course._id}/content`}
           className="group flex flex-col h-full"
         >
           <div className="relative">

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useLocation } from "react-router-dom";
 import { toast } from "sonner";
 import {
   ArrowLeft,
@@ -953,6 +953,7 @@ function PlaceholderPanel({ title }) {
 const EditCourse = () => {
   const { courseId } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const [activeSection, setActiveSection] = useState(() => {
     const params = new URLSearchParams(window.location.search);
     const urlTab = params.get("tab");
@@ -985,6 +986,13 @@ const EditCourse = () => {
 
   const course = courseData?.course;
   const isPublished = course?.isPublished;
+
+  // Sync URL to clean slug if current URL contains raw ObjectId
+  useEffect(() => {
+    if (course?.slug && courseId !== course.slug) {
+      navigate(`/instructor/course/${course.slug}${location.search}`, { replace: true });
+    }
+  }, [course?.slug, courseId, location.search, navigate]);
 
   const saveFnRef = React.useRef(null);
 
